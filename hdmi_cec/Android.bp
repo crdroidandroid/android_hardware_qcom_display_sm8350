@@ -1,11 +1,3 @@
-// AUTO-DISABLED for raphael (sm8150 device now using the sm8150 display HAL).
-// Module names in this file collide with hardware/qcom-caf/sm8150/display,
-// which is the tree matching this SoC and this kernel: its FOD path is gated
-// on FOD_ZPOS and the sm8150 kernel is the one that implements
-// PLANE_PROP_FOD / fod_dim_layer / fod_ui. Soong namespaces isolate module
-// names but Kati/Make does not, so both trees visible to Make is a hard
-// error. Header files in this dir stay available for include paths.
-/*
 
 cc_library_shared {
 
@@ -35,4 +27,3 @@ cc_library_shared {
         "QHDMIClient.cpp",
     ],
 }
-*/
