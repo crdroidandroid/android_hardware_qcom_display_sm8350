@@ -137,7 +137,22 @@ DisplayError DisplayBuiltIn::Init() {
 
   error = CreatePanelfeatures();
   if (error != kErrorNone) {
-    DLOGE("Failed to setup panel feature factory, error: %d", error);
+    DLOGW("Panel feature factory unavailable (error %d), continuing without it", error);
+    /*
+     * Panel features (RC, SPR, demura) live in libsdmextension.so and are
+     * optional -- CreatePanelfeatures() already returns kErrorNotSupported
+     * rather than treating a missing library as fatal, and this branch
+     * deliberately does not bail out.
+     *
+     * But Init() ends in "return error", and nothing reset it here, so the
+     * tolerated failure propagated out and killed display creation:
+     *
+     *   DisplayBuiltIn::Init: Failed to setup panel feature factory, error: 2
+     *   HWCSession::CreatePrimaryDisplay: Primary display creation has failed!
+     *
+     * Clear it so the display comes up without panel features.
+     */
+    error = kErrorNone;
   } else {
     // Get status of RC enablement property. Default RC is disabled.
     int rc_prop_value = 0;
